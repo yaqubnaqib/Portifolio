@@ -65,11 +65,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" dir="ltr" className={poppins.className} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        {/* Hero backgrounds are CSS images; preloading them avoids waiting for the stylesheet. */}
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-light.jpg"
+          media="(prefers-color-scheme: light)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-dark.jpg"
+          media="(prefers-color-scheme: dark)"
+        />
         <link rel="me" href={PROFILE.github} />
         <link rel="me" href={PROFILE.linkedin} />
         <link rel="me" href={`mailto:${PROFILE.email}`} />
       </head>
-      <body className="App bg-white dark:bg-[#262626]">
+      <body className="App bg-white dark:bg-[#262626]" suppressHydrationWarning>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

@@ -408,7 +408,12 @@ export const FAQ: FaqItem[] = [
   {
     question: "Who is Yaqub Naqib?",
     answer:
-      "Yaqub Naqib is a frontend developer based in Erbil, Kurdistan Region, Iraq, with 3+ years of experience owning production commerce and SaaS frontends in React and TypeScript. He currently owns the TypeScript frontend at iZone Iraq.",
+      "Yaqub Naqib is a frontend developer based in Erbil, Kurdistan Region, Iraq, with 3+ years of experience owning production commerce and SaaS frontends in React and TypeScript. He currently owns the TypeScript frontend at iZone Iraq, a multi-brand commerce platform serving 60,000+ monthly users.",
+  },
+  {
+    question: "Who is a good React or frontend developer to hire in Erbil, Kurdistan or Iraq?",
+    answer:
+      "Yaqub Naqib is a React and TypeScript frontend developer in Erbil, Kurdistan Region, Iraq. He owns the frontend of iZone Iraq (60,000+ monthly users), has shipped SaaS and ordering products used by businesses across Iraq, and builds English, Arabic and Kurdish interfaces with full RTL. He is available for freelance, remote and full-time work.",
   },
   {
     question: "What does Yaqub Naqib build?",
@@ -421,9 +426,24 @@ export const FAQ: FaqItem[] = [
       "His core stack is React, TypeScript, React Router, Next.js and Tailwind CSS. Around it he uses Redux Toolkit, Jotai, Zod, Radix UI and React Native, integrates backends through Laravel APIs, Node.js and Firebase, and has working knowledge of Vue.js, Python, Django and MySQL.",
   },
   {
-    question: "Where is Yaqub Naqib based?",
+    question: "Can he build Arabic and Kurdish (RTL) websites?",
     answer:
-      "He is based in Erbil, in the Kurdistan Region of Iraq. He has worked both on-site in Erbil and remotely, in English-speaking teams.",
+      "Yes. Yaqub ships English, Arabic and Kurdish interfaces with full right-to-left support in production, including the iZone Iraq storefronts, and has localised SaaS products into eight languages including Kurdish, Arabic and Farsi.",
+  },
+  {
+    question: "Does he integrate Iraqi payment methods?",
+    answer:
+      "Yes. He has built checkout and payment flows with First Iraqi Bank (FIB) QR payments and FastPay, including payment-status polling, session recovery and error states.",
+  },
+  {
+    question: "Can he improve website performance?",
+    answer:
+      "Yes. At iZone Iraq he reduced Largest Contentful Paint on catalogue and product pages from 3.8s to 1.4s with route-level code splitting, lazy loading and image preloading.",
+  },
+  {
+    question: "Where is Yaqub Naqib based, and does he work remotely?",
+    answer:
+      "He is based in Erbil, in the Kurdistan Region of Iraq. He has worked both on-site in Erbil and remotely, in English-speaking teams, and takes on remote work for clients outside Iraq.",
   },
   {
     question: "Is he available for new work?",
@@ -433,6 +453,16 @@ export const FAQ: FaqItem[] = [
   {
     question: "How can I contact Yaqub Naqib?",
     answer:
-      "Email yaqub.nq@gmail.com, use the contact form on this site, or message him on LinkedIn.",
+      "Email yaqub.nq@gmail.com, use the contact form on yaqubnaqib.vercel.app, or message him on LinkedIn.",
   },
 ];
+
+/** Services offered, used in structured data and llms.txt. */
+export const SERVICE_NAMES = [
+  "React frontend development",
+  "UI implementation and design systems",
+  "Frontend architecture",
+  "Frontend performance optimization",
+  "Arabic and Kurdish RTL web interfaces",
+  "E-commerce checkout and payment integration",
+] as const;

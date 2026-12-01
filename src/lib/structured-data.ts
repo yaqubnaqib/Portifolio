@@ -1,4 +1,4 @@
-import { CORE_STACK, EDUCATION, type Project } from "@/data/content";
+import { CORE_STACK, EDUCATION, SERVICE_NAMES, type Project } from "@/data/content";
 import { PROFILE, SOCIALS } from "@/data/profile";
 import { CONTENT_UPDATED, SITE_CREATED, SITE_URL, absoluteUrl } from "@/lib/site";
 
@@ -77,6 +77,19 @@ function personNode(): JsonLdNode {
       url: PROFILE.employer.url,
     },
     sameAs: SOCIALS.map((social) => social.href),
+    makesOffer: SERVICE_NAMES.map((name) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name,
+        provider: { "@id": PERSON_ID },
+        areaServed: [
+          { "@type": "City", name: PROFILE.city },
+          { "@type": "Country", name: "Iraq" },
+          "Worldwide (remote)",
+        ],
+      },
+    })),
   };
 }
 
