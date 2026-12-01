@@ -12,6 +12,11 @@ export interface JsonLdGraph {
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/** Google's rich results want a full ISO 8601 datetime with timezone, not a bare date. */
+function isoDateTime(date: string): string {
+  return date.includes("T") ? date : `${date}T00:00:00+03:00`;
+}
+
 function personNode(): JsonLdNode {
   return {
     "@type": "Person",
@@ -103,8 +108,8 @@ export function homeGraph(): JsonLdGraph {
         mainEntity: { "@id": PERSON_ID },
         about: { "@id": PERSON_ID },
         primaryImageOfPage: { "@id": `${SITE_URL}/#person-image` },
-        dateCreated: SITE_CREATED,
-        dateModified: CONTENT_UPDATED,
+        dateCreated: isoDateTime(SITE_CREATED),
+        dateModified: isoDateTime(CONTENT_UPDATED),
         inLanguage: "en",
       },
       personNode(),
@@ -129,7 +134,7 @@ export function projectGraph(project: Project): JsonLdGraph {
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         mainEntity: { "@id": `${pageUrl}#case-study` },
         primaryImageOfPage: { "@type": "ImageObject", url: imageUrl },
-        dateModified: project.updated,
+        dateModified: isoDateTime(project.updated),
         inLanguage: "en",
       },
       {
@@ -147,7 +152,7 @@ export function projectGraph(project: Project): JsonLdGraph {
         },
         author: { "@id": PERSON_ID },
         creator: { "@id": PERSON_ID },
-        dateModified: project.updated,
+        dateModified: isoDateTime(project.updated),
         keywords: project.stack.join(", "),
         about: {
           "@type": "WebSite",

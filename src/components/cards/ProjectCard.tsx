@@ -43,7 +43,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <Image
               src={project.image.src}
               className="w-full rounded-lg sm:rounded-xl object-cover h-auto"
-              alt=""
+              alt={project.image.alt}
               width={project.image.width}
               height={project.image.height}
               sizes={SCREENSHOT_SIZES}

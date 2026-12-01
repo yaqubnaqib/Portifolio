@@ -22,7 +22,7 @@ export function absoluteUrl(path = "/"): string {
  * Date the content of the site was last meaningfully changed. Bump it when you
  * edit copy so sitemap lastModified and JSON-LD dateModified stay accurate.
  */
-export const CONTENT_UPDATED = "2026-10-06";
+export const CONTENT_UPDATED = "2026-12-01";
 
 /** First commit of this portfolio repository. */
 export const SITE_CREATED = "2022-09-08";
