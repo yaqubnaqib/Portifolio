@@ -39,6 +39,13 @@ export const PROFILE = {
     height: 1200,
     alt: "Yaqub Naqib, frontend developer in Erbil, Kurdistan Region, Iraq",
   },
+  /** Photo shown in the visible About section only (not used for SEO). */
+  aboutPhoto: {
+    src: "/images/yaqub-naqib-frontend-developer-erbil.jpg",
+    width: 900,
+    height: 1200,
+    alt: "Portrait of Yaqub Naqib, frontend developer in Erbil",
+  },
   avatar: {
     src: "/images/yaqub-naqib-avatar-512.jpg",
     width: 512,

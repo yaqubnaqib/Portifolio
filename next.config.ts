@@ -93,12 +93,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/llm.txt", destination: "/llms.txt", permanent: true },
-      // Previous portrait; anything that cached or hotlinked it now gets the current photo.
-      {
-        source: "/images/yaqub-naqib-frontend-developer-erbil.jpg",
-        destination: "/images/yaqub-naqib-frontend-developer-erbil-portrait.jpg",
-        permanent: true,
-      },
     ];
   },
 };
