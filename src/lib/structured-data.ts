@@ -31,7 +31,7 @@ function personNode(): JsonLdNode {
       name: PROFILE.role,
       occupationLocation: { "@type": "City", name: `${PROFILE.city}, ${PROFILE.region}, Iraq` },
       skills: CORE_STACK.join(", "),
-      description: PROFILE.availability,
+      description: PROFILE.hireStatement,
     },
     description: PROFILE.bio,
     url: absoluteUrl("/"),
