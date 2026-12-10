@@ -1,5 +1,5 @@
-import { CORE_STACK, EDUCATION, SERVICE_NAMES, type Project } from "@/data/content";
-import { PROFILE, SOCIALS } from "@/data/profile";
+import { CORE_STACK, EDUCATION, FAQ, SERVICE_NAMES, type Project } from "@/data/content";
+import { PROFILE, SAME_AS } from "@/data/profile";
 import { CONTENT_UPDATED, SITE_CREATED, SITE_URL, absoluteUrl } from "@/lib/site";
 
 type JsonLdNode = Record<string, unknown>;
@@ -26,15 +26,26 @@ function personNode(): JsonLdNode {
     familyName: PROFILE.lastName,
     alternateName: [...PROFILE.alternateNames],
     jobTitle: PROFILE.role,
+    hasOccupation: {
+      "@type": "Occupation",
+      name: PROFILE.role,
+      occupationLocation: { "@type": "City", name: `${PROFILE.city}, ${PROFILE.region}, Iraq` },
+      skills: CORE_STACK.join(", "),
+      description: PROFILE.availability,
+    },
     description: PROFILE.bio,
     url: absoluteUrl("/"),
     image: {
       "@type": "ImageObject",
       "@id": `${SITE_URL}/#person-image`,
       url: absoluteUrl(PROFILE.photo.src),
+      contentUrl: absoluteUrl(PROFILE.photo.src),
       width: PROFILE.photo.width,
       height: PROFILE.photo.height,
       caption: PROFILE.photo.alt,
+      representativeOfPage: true,
+      creditText: PROFILE.name,
+      copyrightNotice: `© ${PROFILE.name}`,
     },
     email: `mailto:${PROFILE.email}`,
     telephone: PROFILE.phoneHref.replace("tel:", ""),
@@ -76,7 +87,7 @@ function personNode(): JsonLdNode {
       name: PROFILE.employer.name,
       url: PROFILE.employer.url,
     },
-    sameAs: SOCIALS.map((social) => social.href),
+    sameAs: [...SAME_AS],
     makesOffer: SERVICE_NAMES.map((name) => ({
       "@type": "Offer",
       itemOffered: {
@@ -124,6 +135,17 @@ export function homeGraph(): JsonLdGraph {
         dateCreated: isoDateTime(SITE_CREATED),
         dateModified: isoDateTime(CONTENT_UPDATED),
         inLanguage: "en",
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        mainEntity: FAQ.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
       },
       personNode(),
       websiteNode(),
