@@ -37,6 +37,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      creator: PROFILE.xHandle,
+      site: PROFILE.xHandle,
       title,
       description,
     },

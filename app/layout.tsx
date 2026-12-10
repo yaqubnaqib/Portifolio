@@ -80,6 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link rel="me" href={PROFILE.github} />
         <link rel="me" href={PROFILE.linkedin} />
+        <link rel="me" href={PROFILE.x} />
         <link rel="me" href={`mailto:${PROFILE.email}`} />
       </head>
       <body className="App bg-white dark:bg-[#262626]" suppressHydrationWarning>
