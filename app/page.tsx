@@ -8,7 +8,6 @@ import Services from "@/sections/Services";
 import Skills from "@/sections/Skills";
 import Experience from "@/sections/Experience";
 import Projects from "@/sections/Projects";
-import Faq from "@/sections/Faq";
 import Contacts from "@/sections/Contacts";
 import { PROFILE } from "@/data/profile";
 import { pageMetadata } from "@/lib/metadata";
@@ -35,7 +34,6 @@ export default function HomePage() {
         <Skills />
         <Experience />
         <Projects />
-        <Faq />
         <Contacts />
       </main>
       <SiteFooter />

@@ -40,16 +40,6 @@ export default function Hero() {
           >
             Download CV<span className="sr-only"> (PDF)</span>
           </a>
-          <a
-            href="#contact"
-            className="mt-1 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm sm:text-base font-medium text-[#2f6f8a] dark:text-[#ADD6E8] underline-offset-4 hover:underline lg:translate-y-[-1rem] translate-y-[-1.3rem]"
-          >
-            <span
-              className="inline-block h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse"
-              aria-hidden="true"
-            />
-            Available for freelance work: hire me
-          </a>
         </div>
       </div>
 

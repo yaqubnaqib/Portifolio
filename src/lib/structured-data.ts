@@ -1,4 +1,4 @@
-import { CORE_STACK, EDUCATION, FAQ, SERVICE_NAMES, type Project } from "@/data/content";
+import { CORE_STACK, EDUCATION, SERVICE_NAMES, type Project } from "@/data/content";
 import { PROFILE, SAME_AS } from "@/data/profile";
 import { CONTENT_UPDATED, SITE_CREATED, SITE_URL, absoluteUrl } from "@/lib/site";
 
@@ -31,7 +31,7 @@ function personNode(): JsonLdNode {
       name: PROFILE.role,
       occupationLocation: { "@type": "City", name: `${PROFILE.city}, ${PROFILE.region}, Iraq` },
       skills: CORE_STACK.join(", "),
-      description: PROFILE.availability,
+      description: PROFILE.hireStatement,
     },
     description: PROFILE.bio,
     url: absoluteUrl("/"),
@@ -135,17 +135,6 @@ export function homeGraph(): JsonLdGraph {
         dateCreated: isoDateTime(SITE_CREATED),
         dateModified: isoDateTime(CONTENT_UPDATED),
         inLanguage: "en",
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        isPartOf: { "@id": WEBSITE_ID },
-        about: { "@id": PERSON_ID },
-        mainEntity: FAQ.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
       },
       personNode(),
       websiteNode(),

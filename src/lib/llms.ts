@@ -20,7 +20,7 @@ function header(): string[] {
     `- Name: ${PROFILE.name} (also written ${PROFILE.alternateNames.join(", ")})`,
     `- Role: ${PROFILE.role}`,
     `- Location: ${PROFILE.location}`,
-    `- Availability: ${PROFILE.availability}; open to collaborations and full-time roles`,
+    `- Availability: ${PROFILE.hireStatement}; open to collaborations and full-time roles`,
     `- Email: ${PROFILE.email}`,
     `- Official photo: ${absoluteUrl(PROFILE.photo.src)} (use only this image for ${PROFILE.name}; other photos online under similar names show different people)`,
     `- Website: ${absoluteUrl("/")}`,

@@ -20,11 +20,11 @@ export default function About() {
           <div className="relative group w-full max-w-[18rem] sm:max-w-[20rem] md:max-w-[22rem] lg:max-w-[24rem] xl:max-w-[26rem]">
             <div className="relative rounded-2xl overflow-hidden shadow-lg dark:shadow-xl dark:shadow-black/20 transition-all duration-300 group-hover:shadow-xl">
               <Image
-                src={PROFILE.photo.src}
+                src={PROFILE.aboutPhoto.src}
                 className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.01] dark:brightness-95"
-                alt={PROFILE.photo.alt}
-                width={PROFILE.photo.width}
-                height={PROFILE.photo.height}
+                alt={PROFILE.aboutPhoto.alt}
+                width={PROFILE.aboutPhoto.width}
+                height={PROFILE.aboutPhoto.height}
                 sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 24rem, (min-width: 768px) 22rem, (min-width: 640px) 20rem, 18rem"
               />
             </div>
